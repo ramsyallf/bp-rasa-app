@@ -170,7 +170,7 @@ function OrdersContent() {
       productionDate: editedExtractDate || addDaysIso(state.referenceDate, 2),
       deliveryDateTime: editedExtractTime || `${editedExtractDate}T11:00`,
       items: valid.map((v) => ({ menuId: v.menuId, quantity: v.quantity })),
-      notes: extracted?.notes ?? 'Draft dari ekstraksi teks (Simulasi AI).',
+      notes: extracted?.notes ?? 'Draft dari ekstraksi teks AI.',
       status: 'draft', // NEVER auto-confirm AI-extracted orders!
       source: 'ai_extracted_draft',
     });
@@ -192,7 +192,7 @@ function OrdersContent() {
             {o.id}
           </Link>
           {o.source === 'ai_extracted_draft' && (
-            <p className="text-[10px] font-medium text-[#0B5E3B]">Draft dari Simulasi AI</p>
+            <p className="text-[10px] font-medium text-[#0B5E3B]">Draft dari Ekstraksi AI</p>
           )}
         </div>
       ),
@@ -506,7 +506,7 @@ function OrdersContent() {
                 label="Order Intelligence • On-Demand Gemma 4"
               />
               <span className="text-[11px] text-[#52606D] tabular-nums">
-                Kuota AI lokal hari ini: {quotaInfo.count}/{quotaInfo.limit} req
+                Penggunaan API AI hari ini: {quotaInfo.count}/{quotaInfo.limit} req
               </span>
             </div>
             <DialogTitle className="font-heading">Ekstrak Pesanan dari Teks Pelanggan</DialogTitle>
@@ -573,7 +573,7 @@ function OrdersContent() {
               <div className="space-y-3 rounded-xl border border-[#0B5E3B]/25 bg-[#E8F5EC]/60 p-4">
                 {extractMeta?.fallbackReason && (
                   <p className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-900">
-                    <strong>Mode Fallback Simulasi:</strong> {extractMeta.fallbackReason}
+                    <strong>Fallback Berbasis Aturan:</strong> {extractMeta.fallbackReason}
                   </p>
                 )}
                 <div className="flex items-center justify-between">

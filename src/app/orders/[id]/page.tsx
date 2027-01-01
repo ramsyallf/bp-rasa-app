@@ -64,7 +64,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
               <OrderStatusBadge status={order.status} />
               {order.source === 'ai_extracted_draft' && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F5EC] px-2 py-0.5 text-[11px] font-medium text-[#0B5E3B]">
-                  <Sparkles className="h-3 w-3" /> Ekstraksi Simulasi AI
+                  <Sparkles className="h-3 w-3" /> Ekstraksi Order AI
                 </span>
               )}
             </div>

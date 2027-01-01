@@ -434,7 +434,7 @@ function InventoryContent() {
         <div className="rounded-xl border border-[#0B5E3B]/20 bg-[#E8F5EC] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <AiRecommendationBadge label="Inventory & Waste Intelligence • Simulasi AI" />
+              <AiRecommendationBadge label="Inventory & Waste Intelligence • Berbasis Aturan" />
             </div>
             <span className="text-[11px] text-[#334E41]">
               Berdasarkan catatan stok, batch expiry, dan riwayat waste aplikasi

@@ -274,7 +274,7 @@ export const SimulatedRuleAiAdapter: RasaAiAgentAdapter = {
       productionDate,
       deliveryDateTime,
       items: extractedItems,
-      notes: `Diekstrak dari teks pesanan (Mode Simulasi AI). Harap verifikasi seluruh rincian sebelum konfirmasi.`,
+      notes: `Diekstrak dari teks pesanan (Mode Fallback Berbasis Aturan). Harap verifikasi seluruh rincian sebelum konfirmasi.`,
       ambiguities,
       rawText,
     };

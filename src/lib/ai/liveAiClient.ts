@@ -155,7 +155,7 @@ export async function extractOrderLiveOrFallback(
     return {
       draft: fallbackDraft,
       mode: 'simulated_rule_preview',
-      fallbackReason: json.fallbackReason ?? 'Beralih ke fallback simulasi lokal.',
+      fallbackReason: json.fallbackReason ?? 'Beralih ke fallback berbasis aturan (rule-based).',
     };
   } catch {
     const fallbackDraft = await SimulatedRuleAiAdapter.extractOrderFromText(
@@ -167,7 +167,7 @@ export async function extractOrderLiveOrFallback(
     return {
       draft: fallbackDraft,
       mode: 'simulated_rule_preview',
-      fallbackReason: 'Endpoint AI tidak terjangkau — menggunakan fallback simulasi lokal.',
+      fallbackReason: 'Endpoint AI tidak terjangkau — menggunakan fallback berbasis aturan (rule-based).',
     };
   }
 }
@@ -239,13 +239,13 @@ export async function explainProcurementLiveOrFallback(
     return {
       explanation: SimulatedRuleAiAdapter.explainProcurementRecommendation(item),
       mode: 'simulated_rule_preview',
-      fallbackReason: json.fallbackReason ?? 'Beralih ke penjelasan simulasi lokal.',
+      fallbackReason: json.fallbackReason ?? 'Beralih ke penjelasan berbasis aturan.',
     };
   } catch {
     return {
       explanation: SimulatedRuleAiAdapter.explainProcurementRecommendation(item),
       mode: 'simulated_rule_preview',
-      fallbackReason: 'Endpoint AI tidak terjangkau — menggunakan penjelasan simulasi lokal.',
+      fallbackReason: 'Endpoint AI tidak terjangkau — menggunakan penjelasan berbasis aturan.',
     };
   }
 }
@@ -337,13 +337,13 @@ export async function generateInsightsLiveOrFallback(params: {
     return {
       insights: SimulatedRuleAiAdapter.generateOperationalInsights(params),
       mode: 'simulated_rule_preview',
-      fallbackReason: json.fallbackReason ?? 'Beralih ke insight simulasi lokal.',
+      fallbackReason: json.fallbackReason ?? 'Beralih ke insight berbasis aturan.',
     };
   } catch {
     return {
       insights: SimulatedRuleAiAdapter.generateOperationalInsights(params),
       mode: 'simulated_rule_preview',
-      fallbackReason: 'Endpoint AI tidak terjangkau — menggunakan insight simulasi lokal.',
+      fallbackReason: 'Endpoint AI tidak terjangkau — menggunakan insight berbasis aturan.',
     };
   }
 }

@@ -354,11 +354,11 @@ export default function DashboardPage() {
               mode={insightMeta?.mode}
               modelName={formatModelShortName(insightMeta?.modelUsed)}
               cached={insightMeta?.cached}
-              label="Insight Operasional • Simulasi Lokal (0 Kuota)"
+              label="Insight Operasional • Berbasis Aturan (Siap Live AI)"
             />
             {insightMeta && (
               <span className="text-[11px] text-[#334E41] tabular-nums">
-                Kuota AI hari ini: {quotaInfo.count}/{quotaInfo.limit} req
+                Penggunaan API AI hari ini: {quotaInfo.count}/{quotaInfo.limit} req
               </span>
             )}
           </div>
@@ -384,7 +384,7 @@ export default function DashboardPage() {
         </div>
         {insightMeta?.fallbackReason && (
           <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-900">
-            <strong>Fallback Simulasi:</strong> {insightMeta.fallbackReason}
+            <strong>Fallback Berbasis Aturan:</strong> {insightMeta.fallbackReason}
           </p>
         )}
 

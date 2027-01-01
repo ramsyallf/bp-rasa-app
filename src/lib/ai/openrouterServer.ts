@@ -254,7 +254,7 @@ async function requestModel(params: {
           isAccountLimit: true,
           reason: 'UPSTREAM_ERROR',
           message:
-            'Pengaturan privasi OpenRouter memblokir model gratis. Aktifkan "Enable free endpoints" di openrouter.ai/settings/privacy. Menggunakan fallback simulasi lokal.',
+            'Pengaturan privasi OpenRouter memblokir model gratis. Aktifkan "Enable free endpoints" di openrouter.ai/settings/privacy. Menggunakan fallback berbasis aturan (rule-based).',
         };
       }
 
@@ -265,8 +265,8 @@ async function requestModel(params: {
           isAccountLimit: detail.isAccountLimit,
           reason: 'RATE_LIMITED',
           message: detail.isAccountLimit
-            ? 'Batas kuota harian/menit akun OpenRouter free tercapai (429). Menggunakan fallback simulasi lokal.'
-            : `Provider upstream sedang padat/rate-limited (429)${detail.text ? ` — ${detail.text.slice(0, 140)}` : ''}. Menggunakan fallback simulasi lokal.`,
+            ? 'Batas kuota harian/menit akun OpenRouter free tercapai (429). Menggunakan fallback berbasis aturan (rule-based).'
+            : `Provider upstream sedang padat/rate-limited (429)${detail.text ? ` — ${detail.text.slice(0, 140)}` : ''}. Menggunakan fallback berbasis aturan (rule-based).`,
         };
       }
 
@@ -275,7 +275,7 @@ async function requestModel(params: {
         status: res.status,
         errorText: detail.text,
         reason: 'UPSTREAM_ERROR',
-        message: `OpenRouter mengembalikan status ${res.status}${detail.text ? ` — ${detail.text.slice(0, 140)}` : ''}. Menggunakan fallback simulasi lokal.`,
+        message: `OpenRouter mengembalikan status ${res.status}${detail.text ? ` — ${detail.text.slice(0, 140)}` : ''}. Menggunakan fallback berbasis aturan (rule-based).`,
       };
     }
 
@@ -320,8 +320,8 @@ async function requestModel(params: {
       ok: false,
       reason: isTimeout ? 'TIMEOUT' : 'UPSTREAM_ERROR',
       message: isTimeout
-        ? 'Koneksi ke OpenRouter melewati batas waktu (1 menit). Menggunakan fallback simulasi lokal.'
-        : 'Gagal terhubung ke OpenRouter. Menggunakan fallback simulasi lokal.',
+        ? 'Koneksi ke OpenRouter melewati batas waktu (1 menit). Menggunakan fallback berbasis aturan (rule-based).'
+        : 'Gagal terhubung ke OpenRouter. Menggunakan fallback berbasis aturan (rule-based).',
     };
   }
 }
@@ -338,7 +338,7 @@ export async function callOpenRouterJson<T>(params: {
     return {
       ok: false,
       reason: 'NO_API_KEY',
-      message: 'OPENROUTER_API_KEY belum diatur di .env.local (mode fallback simulasi aktif).',
+      message: 'OPENROUTER_API_KEY belum diatur pada environment server (mode fallback berbasis aturan aktif).',
     };
   }
 
@@ -464,7 +464,7 @@ export async function callOpenRouterJson<T>(params: {
     return {
       ok: false,
       reason: 'INVALID_JSON',
-      message: `Model ${modelLabel} tidak mengembalikan JSON valid (finish_reason: ${res.finishReason}${res.content.trim() ? '' : ', content kosong'}). Menggunakan fallback simulasi lokal.`,
+      message: `Model ${modelLabel} tidak mengembalikan JSON valid (finish_reason: ${res.finishReason}${res.content.trim() ? '' : ', content kosong'}). Menggunakan fallback berbasis aturan (rule-based).`,
     };
   }
 

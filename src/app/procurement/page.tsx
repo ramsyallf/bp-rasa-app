@@ -587,7 +587,7 @@ export default function ProcurementPage() {
                 )}
                 {drawerLiveEntry && (
                   <p className="text-[10px] text-[#334E41] tabular-nums">
-                    Sumber: {drawerLiveEntry.meta.mode === 'live_llm' ? formatModelShortName(drawerLiveEntry.meta.modelUsed) : 'Fallback Simulasi'} • Kuota AI hari ini: {quotaInfo.count}/{quotaInfo.limit} req
+                    Sumber: {drawerLiveEntry.meta.mode === 'live_llm' ? formatModelShortName(drawerLiveEntry.meta.modelUsed) : 'Fallback Berbasis Aturan'} • Penggunaan API AI hari ini: {quotaInfo.count}/{quotaInfo.limit} req
                   </p>
                 )}
               </div>
